@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural-index function is total at zero, but index zero never appears in the positive-index specification or in the ratio tail.",
+      "clause": "sequence-exists",
+      "conclusion": "The specified sequence must exist. The existential conjunct oeisA400644Spec a makes that obligation explicit in the proposition.",
+      "definitions": "The type ℕ → ℕ supplies nonnegative integer values. Its restriction to indices at least one represents the OEIS sequence.",
+      "dependencies": "This clause uses the natural-number type and the local specification. The submitted solution obtains the witness from the pinned positive-index construction.",
+      "hypotheses": "The initial values and the recurrence are conditions on the chosen witness, as specified in the following assumptions section.",
+      "nonvacuity": "The fixed declaration constructs sourceA and supplies its sourceSpec. The existential witness therefore satisfies the actual recurrence and initial values.",
+      "quantifiers": "The prose fixes one nonnegative-integer sequence on positive indices. Lean existentially chooses a natural-valued function a and requires that it satisfy the stated specification.",
+      "scope_and_credit": "The existence obligation makes the frozen manuscript’s description explicit. OEIS OFFSET and the two program listings determine the intended domain and sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The third term is the first positive seed. The two leading zeros are retained and the recurrence computes its first new value at index four.",
+      "clause": "initial-values",
+      "conclusion": "The first conjuncts of oeisA400644Spec give exactly a 1 = 0, a 2 = 0 and a 3 = 1.",
+      "definitions": "The first three values, in order, are zero, zero and one. The natural codomain matches the nonnegative-integer data.",
+      "dependencies": "These equalities use natural-number indices and equality. They enter the target through the displayed local sequence specification.",
+      "hypotheses": "OFFSET starts the sequence at one. The Mathematica and Python listings both provide the seed values, without a condition at index zero.",
+      "nonvacuity": "OEIS lists these seed values explicitly, and the pinned sourceA_spec includes the three equalities for its constructed witness.",
+      "quantifiers": "The three displayed equalities constrain the same witness a at the fixed natural indices one, two and three.",
+      "scope_and_credit": "OEIS revision 28 agrees in the data list, Mathematica and Python. The Mathematica listing is explicitly credited to Amiram Eldar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the three indices are 3, 2 and 1. Natural subtraction never truncates inside the allowed domain and a square root of an integer cannot be a half-integer.",
+      "clause": "exact-recurrence",
+      "conclusion": "The equality gives the next term at every permitted index from exactly the sum of the three indicated squares, with nearest-integer rounding after the square root.",
+      "definitions": "The radicand is the sum of the squares of a n, a (n − 1) and a (n − 2). Lean computes it in ℕ, takes its real square root and compares the rounded integer with the next term cast to ℤ.",
+      "dependencies": "The Lean target uses the Mathlib real square root and round. The pinned sourceRound_round connects the integer implementation to this same round expression.",
+      "hypotheses": "The lower bound ensures all three input indices are positive. The fixed seed values and nearest-integer rule determine the next value from those inputs.",
+      "nonvacuity": "The radicand is a nonnegative integer, so the square root exists and the nearest integer is unique. The pinned sourceSpec certifies the rule for sourceA.",
+      "quantifiers": "Every integer n at least three is represented by a natural n satisfying 3 ≤ n in Lean. The recurrence begins at this same bound.",
+      "scope_and_credit": "The recurrence comes from the OEIS entry name and both program listings. The statement covers all indices from three, with the rounding applied after the square root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the denominator is the seed value one. Terms at indices one and two are zero and are both excluded by the lower bound.",
+      "clause": "positive-denominators",
+      "conclusion": "Every denominator in the consecutive-ratio tail is strictly positive, so the real quotient has its ordinary mathematical meaning.",
+      "definitions": "The inequality 0 < a n expresses positivity of the natural term and hence of its image in the real numbers used for the ratio.",
+      "dependencies": "The positivity conjunct directly governs the tail ratio in the same target. It does not require any additional hypothesis or external lemma in the statement.",
+      "hypotheses": "The sequence is subject to the fixed initial values and exact recurrence. Positivity is a conclusion about that sequence.",
+      "nonvacuity": "The tail has a value at every natural k, beginning at k = 0 and n = 3. The upstream hPos supplies the full positivity conjunct.",
+      "quantifiers": "The English and Chinese statements assert positivity at every n from three onward. The Lean conjunct is universally quantified over exactly those naturals.",
+      "scope_and_credit": "The manuscript explicitly certifies the denominators used by the OEIS ratio claim. The fixed Trureturing result includes this positivity assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices one through three are constrained by the seeds, and index zero is outside the equality domain. The recursive range then covers each subsequent positive index.",
+      "clause": "positive-index-uniqueness",
+      "conclusion": "The pointwise equality expresses exactly the frozen manuscript’s assertion that the data uniquely determine the terms at all positive indices.",
+      "definitions": "Uniqueness is pointwise on positive indices. Distinct total functions that differ only at index zero represent the same positive-index sequence.",
+      "dependencies": "The pinned result supplies (hAll b hb).1 for the candidate b. Its sourceSpec unfolds to the same proposition as the local oeisA400644Spec.",
+      "hypotheses": "The antecedent applies exactly the same three seeds and the same universally quantified recurrence to b as it does to a.",
+      "nonvacuity": "The existential a itself satisfies the specification, so the quantified class of candidates has a concrete member.",
+      "quantifiers": "For every natural-valued candidate function b satisfying the same specification and for every natural n at least one, Lean asserts b n = a n.",
+      "scope_and_credit": "Uniqueness formalizes the sequence definition in the manuscript. It adds no generalization of the original OEIS limit to different initial data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative roots and zero are outside the comparison. The positive square root is the inverse of the squaring map on the positive reals.",
+      "clause": "largest-positive-real-root",
+      "conclusion": "The positivity and polynomial equality make ρ a positive root, while x ≤ ρ for each competing positive root makes it the largest. The cubic wording is the equivalent identification.",
+      "definitions": "The sextic is x^6 − x^4 − x^2 − 1. Substituting t = x² gives t³ − t² − t − 1, and squaring preserves the order of positive roots.",
+      "dependencies": "The frozen Lean target states the sextic characterization. The cubic equivalence follows by elementary substitution, and the pinned rho is defined as the positive square root of the tribonacci constant.",
+      "hypotheses": "The comparison restricts x to positive real roots. The exact root characterization needs no decimal approximation or extra bound.",
+      "nonvacuity": "The pinned result provides a positive root as well as the maximum property, so the comparison cannot be satisfied by an empty root set.",
+      "quantifiers": "Lean chooses one real ρ and compares it with every positive real x that satisfies the same sextic equation.",
+      "scope_and_credit": "OEIS COMMENTS paragraph two gives both the sextic and the substitution. They specify the same claimed limit rather than a separate open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first ratio is a_4/a_3. The shift excludes only the initial zero denominators and neither omits an infinite subsequence nor alters the limit.",
+      "clause": "full-consecutive-ratio-limit",
+      "conclusion": "The consecutive ratios of the actual rounded sequence converge to the root ρ fixed in the same proposition. The requested direction is a proof of convergence.",
+      "definitions": "The function divides a (k + 4) by a (k + 3) in ℝ. This is a_{n+1}/a_n with n = k + 3 and nhds ρ is the neighborhood filter of the stated limit.",
+      "dependencies": "The goal uses real division and Filter.Tendsto. The pinned theorem gives the same shifted limit from (hAll sourceA hSpec).2.",
+      "hypotheses": "The a in the quotient is the same natural-valued sequence with the exact seeds and rounded recurrence. Positivity holds everywhere on its denominator tail.",
+      "nonvacuity": "The constructed sequence gives a quotient with positive denominator for every k. The limit claim concerns the entire infinite tail.",
+      "quantifiers": "The variable k ranges over every natural number. Substituting n = k + 3 visits each admissible ratio index in order and the filter atTop expresses the full limit.",
+      "scope_and_credit": "OEIS gives numerical evidence for this precise consecutive-ratio limit. The full formal proof is credited separately to the pinned Trureturing contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e0a8e1172a2ce50188e7fafa5d203c58824d6fc5fb2be8eca3577c34c5eaacf",
+  "repository": "lean4human/L4H-20261210-161236-5D81-oeis-a400644-rounded-three-term-norm",
+  "reviewer_operation": "site-review-okFh5ZmF99jIVYVoJTDrCdiH9k-2-LNg000vKrLhUSQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry was checked against the published English and Chinese text, the frozen README and the complete Lean target. OFFSET and both programs fix the domain and seeds. The entry name and the programs give the same nearest-integer recurrence. The exact root, the equivalent cubic identification and the full consecutive-ratio limit exhaust COMMENTS paragraph two. Existence, uniqueness and positivity specify the sequence and justify the quotient tail. The geometry paragraph and CROSSREFS supply context. A400645 is an independent conjecture with a separate record.",
+  "source_digest": "4d3220ac0fc0d10effd8205a0c46ec22532b808ee1a77e123cdb74eb949d155d",
+  "target_id": "proposition"
+}
