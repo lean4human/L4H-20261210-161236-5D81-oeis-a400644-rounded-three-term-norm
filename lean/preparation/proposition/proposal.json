@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(a_n)_{n\\ge 1}$ be the sequence of nonnegative integers specified below.",
+      "id": "sequence-exists",
+      "lean_fragment": "∃ (a : ℕ → ℕ) (ρ : ℝ),\n    oeisA400644Spec a ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positive-index sequence has $a_1=a_2=0$ and $a_3=1$.",
+      "id": "initial-values",
+      "lean_fragment": "a 1 = 0 ∧ a 2 = 0 ∧ a 3 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positive-index sequence has $a_1=a_2=0$ and $a_3=1$. For every integer $n\\ge 3$, it satisfies\n\n$$a_{n+1}=\\operatorname{round}\\!\\left(\\sqrt{a_n^2+a_{n-1}^2+a_{n-2}^2}\\right).$$\n\nHere $\\operatorname{round}$ means rounding to the nearest integer. These data specify the sequence uniquely on the positive indices.",
+      "id": "exact-recurrence",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n      (a (n + 1) : ℤ) = round (Real.sqrt\n        ((a n ^ 2 + a (n - 1) ^ 2 + a (n - 2) ^ 2 : ℕ) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a_n>0$ for $n\\ge 3$",
+      "id": "positive-denominators",
+      "lean_fragment": "(∀ n : ℕ, 3 ≤ n → 0 < a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These data specify the sequence uniquely on the positive indices.",
+      "id": "positive-index-uniqueness",
+      "lean_fragment": "(∀ b : ℕ → ℕ, oeisA400644Spec b → ∀ n : ℕ, 1 ≤ n → b n = a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\rho$ is the largest positive real root of $x^6-x^4-x^2-1=0$. Equivalently, $\\rho$ is the positive square root of the tribonacci constant, the largest positive root of $t^3-t^2-t-1=0$.",
+      "id": "largest-positive-real-root",
+      "lean_fragment": "0 < ρ ∧\n    ρ ^ 6 - ρ ^ 4 - ρ ^ 2 - 1 = 0 ∧\n    (∀ x : ℝ, 0 < x → x ^ 6 - x ^ 4 - x ^ 2 - 1 = 0 → x ≤ ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\frac{a_{n+1}}{a_n}=\\rho,$$",
+      "id": "full-consecutive-ratio-limit",
+      "lean_fragment": "Tendsto (fun k : ℕ => (a (k + 4) : ℝ) / a (k + 3)) atTop (nhds ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed0ec539e1576ccfccb95ebe5669bfd7dabf99ae",
+  "reading": {
+    "en": {
+      "contribution": "The formal target makes the exact initial data, nearest-integer recurrence, existence, positive denominators and positive-index uniqueness explicit. It asks for convergence of the full ratio tail to the largest positive real root of the stated sextic.",
+      "credit": "Bence Bernáth is credited as the OEIS entry author. The conjectural comment is unsigned, and the Mathematica listing credits Amiram Eldar. Trureturing contributors proved the full ratio limit at the fixed declaration cited in the entry.",
+      "motivation": "OEIS A400644 asks for the exact growth factor suggested by the consecutive ratios of a sequence formed by rounding the Euclidean norm of its last three terms.",
+      "statement": "Let $(a_n)_{n\\ge 1}$ be the sequence of nonnegative integers specified below. Show that $a_n>0$ for $n\\ge 3$ and that\n\n$$\\lim_{n\\to\\infty}\\frac{a_{n+1}}{a_n}=\\rho,$$\n\nwhere $\\rho$ is the largest positive real root of $x^6-x^4-x^2-1=0$. Equivalently, $\\rho$ is the positive square root of the tribonacci constant, the largest positive root of $t^3-t^2-t-1=0$.",
+      "title": "OEIS A400644 conjecture on the consecutive-ratio limit of a rounded three-term norm recurrence"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出初值和取最近整数的递推式，要求数列存在、在正下标上唯一且自第三项起为正，并要求整个相邻项比值数列趋于所给六次方程的最大正实根。",
+      "credit": "OEIS 条目标注的作者为 Bence Bernáth，比值猜想所在的评注未署名，Mathematica 程序署名 Amiram Eldar。Trureturing 贡献者在所引固定声明中证明了整个比值数列的极限。",
+      "motivation": "OEIS A400644 对每组三个相邻项的欧氏范数取最近整数。原条目用数值证据提出了相邻项比值的极限猜想。",
+      "statement": "设 $(a_n)_{n\\ge 1}$ 为下文递推定义的非负整数数列。证明当 $n\\ge 3$ 时 $a_n>0$，且\n\n$$\\lim_{n\\to\\infty}\\frac{a_{n+1}}{a_n}=\\rho,$$\n\n其中 $\\rho$ 是 $x^6-x^4-x^2-1=0$ 的最大正实根。等价地，$\\rho$ 是三波那契常数的正平方根，该常数为 $t^3-t^2-t-1=0$ 的最大正根。",
+      "title": "OEIS A400644 关于三项范数取整递推数列相邻项比值极限的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161236-5D81-oeis-a400644-rounded-three-term-norm",
+  "review_scope": {
+    "boundary_cases": "At n = 3 the recurrence uses precisely the three seeds and the first denominator is one. The zero seeds and index zero are outside the ratio tail. An integer radicand has no half-integer square root.",
+    "correspondence": {
+      "conclusion": "The exact sequence exists, is unique on positive indices and is positive from index three. Its entire real consecutive-ratio tail tends to the largest positive real root of the OEIS sextic.",
+      "correspondence": "Setting n = k + 3 identifies Lean’s tail with the one in the manuscript. Squaring a positive root gives the corresponding positive cubic root and preserves the order of the roots.",
+      "definitions": "The entry name, OFFSET and the Mathematica and Python listings fix a positive-index sequence of nonnegative integers. Lean uses a natural-valued function and casts only where needed for real square root, integer rounding and real division.",
+      "hypotheses": "The seeds are zero, zero and one at indices one, two and three. At every index from three onward the next term is the nearest integer to the square root of the three indicated squared terms added together.",
+      "reviewer": "site-review-okFh5ZmF99jIVYVoJTDrCdiH9k-2-LNg000vKrLhUSQ",
+      "scope": "The target records the single A400644 conjecture. A400645 uses a signed four-term recurrence, while A063827 is cited for a two-term analogy. Neither is a clause of the A400644 conjecture.",
+      "source_statement": "OEIS A400644 revision 28, COMMENTS paragraph two, proposes the consecutive-ratio limit and identifies it by a sextic root and an equivalent tribonacci square root."
+    },
+    "dependencies": "The frozen target imports Mathlib for square root, rounding and filters. The separate proof submission uses the fixed Trureturing result, whose sourceSpec unfolds to the frozen sequence specification.",
+    "domains": "The counted terms and the indices are natural numbers, with uniqueness on n ≥ 1 and recurrence and positivity on n ≥ 3. Sequence values are cast to real numbers for the ratio, and root variables are real.",
+    "nonvacuity": "The pinned sourceA satisfies the exact specification and is positive on the whole denominator tail. The pinned theorem also exhibits the positive sextic root and proves the actual infinite limit.",
+    "preparer": "site-publication-ed0ec539e1576ccfccb95ebe5669bfd7dabf99ae",
+    "reviewer": "site-review-okFh5ZmF99jIVYVoJTDrCdiH9k-2-LNg000vKrLhUSQ",
+    "source_sha256": "4d3220ac0fc0d10effd8205a0c46ec22532b808ee1a77e123cdb74eb949d155d",
+    "target_digest": "03e94cf59079c32131b67a8c5e695aee9d969f8b3c4c64692011cce2c6385544"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bence Bernáth"
+    ],
+    "locator": "OEIS A400644, revision 28, COMMENTS, second paragraph, beginning “Numerical evidence suggests that the ratio of consecutive terms”.",
+    "path": "README.md",
+    "prior_credit": "Bence Bernáth is credited as the OEIS entry author. Revision 28 presents the ratio limit as a numerical conjecture in an unsigned comment. Amiram Eldar is credited for the Mathematica listing with the initial values. The cited Trureturing theorem proves the full infinite limit for the published recurrence.",
+    "revision": "ed0ec539e1576ccfccb95ebe5669bfd7dabf99ae",
+    "sha256": "4d3220ac0fc0d10effd8205a0c46ec22532b808ee1a77e123cdb74eb949d155d"
+  },
+  "source_digest": "4d3220ac0fc0d10effd8205a0c46ec22532b808ee1a77e123cdb74eb949d155d",
+  "sources": {
+    "README.md": {
+      "sha256": "4d3220ac0fc0d10effd8205a0c46ec22532b808ee1a77e123cdb74eb949d155d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\n\ndef oeisA400644Spec (a : ℕ → ℕ) : Prop :=\n  a 1 = 0 ∧ a 2 = 0 ∧ a 3 = 1 ∧\n    ∀ n : ℕ, 3 ≤ n →\n      (a (n + 1) : ℤ) = round (Real.sqrt\n        ((a n ^ 2 + a (n - 1) ^ 2 + a (n - 2) ^ 2 : ℕ) : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  ∃ (a : ℕ → ℕ) (ρ : ℝ),\n    oeisA400644Spec a ∧\n    (∀ n : ℕ, 3 ≤ n → 0 < a n) ∧\n    (∀ b : ℕ → ℕ, oeisA400644Spec b → ∀ n : ℕ, 1 ≤ n → b n = a n) ∧\n    0 < ρ ∧\n    ρ ^ 6 - ρ ^ 4 - ρ ^ 2 - 1 = 0 ∧\n    (∀ x : ℝ, 0 < x → x ^ 6 - x ^ 4 - x ^ 2 - 1 = 0 → x ≤ ρ) ∧\n    Tendsto (fun k : ℕ => (a (k + 4) : ℝ) / a (k + 3)) atTop (nhds ρ)\n",
+    "state": "preparing",
+    "target_digest": "03e94cf59079c32131b67a8c5e695aee9d969f8b3c4c64692011cce2c6385544"
+  },
+  "target_id": "proposition"
+}
