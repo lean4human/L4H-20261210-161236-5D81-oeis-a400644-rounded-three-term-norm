@@ -24,6 +24,30 @@
           "value": "该猜想以三波那契常数的平方根刻画这一整数数列的渐近增长因子。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3 the recurrence uses precisely the three seeds and the first denominator is one. The zero seeds and index zero are outside the ratio tail. An integer radicand has no half-integer square root.",
+        "correspondence": {
+          "conclusion": "The exact sequence exists, is unique on positive indices and is positive from index three. Its entire real consecutive-ratio tail tends to the largest positive real root of the OEIS sextic.",
+          "correspondence": "Setting n = k + 3 identifies Lean’s tail with the one in the manuscript. Squaring a positive root gives the corresponding positive cubic root and preserves the order of the roots.",
+          "definitions": "The entry name, OFFSET and the Mathematica and Python listings fix a positive-index sequence of nonnegative integers. Lean uses a natural-valued function and casts only where needed for real square root, integer rounding and real division.",
+          "hypotheses": "The seeds are zero, zero and one at indices one, two and three. At every index from three onward the next term is the nearest integer to the square root of the three indicated squared terms added together.",
+          "reviewer": "site-review-okFh5ZmF99jIVYVoJTDrCdiH9k-2-LNg000vKrLhUSQ",
+          "scope": "The target records the single A400644 conjecture. A400645 uses a signed four-term recurrence, while A063827 is cited for a two-term analogy. Neither is a clause of the A400644 conjecture.",
+          "source_statement": "OEIS A400644 revision 28, COMMENTS paragraph two, proposes the consecutive-ratio limit and identifies it by a sextic root and an equivalent tribonacci square root."
+        },
+        "dependencies": "The frozen target imports Mathlib for square root, rounding and filters. The separate proof submission uses the fixed Trureturing result, whose sourceSpec unfolds to the frozen sequence specification.",
+        "domains": "The counted terms and the indices are natural numbers, with uniqueness on n ≥ 1 and recurrence and positivity on n ≥ 3. Sequence values are cast to real numbers for the ratio, and root variables are real.",
+        "evidence": {
+          "audit_sha256": "79a544ac6a2536832e28c767c559d1cc5706c24e0efe635f25a3cf3c35415a61",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e0a8e1172a2ce50188e7fafa5d203c58824d6fc5fb2be8eca3577c34c5eaacf"
+        },
+        "nonvacuity": "The pinned sourceA satisfies the exact specification and is positive on the whole denominator tail. The pinned theorem also exhibits the positive sextic root and proves the actual infinite limit.",
+        "preparer": "site-publication-ed0ec539e1576ccfccb95ebe5669bfd7dabf99ae",
+        "reviewer": "site-review-okFh5ZmF99jIVYVoJTDrCdiH9k-2-LNg000vKrLhUSQ",
+        "source_sha256": "4d3220ac0fc0d10effd8205a0c46ec22532b808ee1a77e123cdb74eb949d155d",
+        "target_digest": "03e94cf59079c32131b67a8c5e695aee9d969f8b3c4c64692011cce2c6385544"
+      },
       "source": {
         "authors": [
           "Bence Bernáth"
@@ -34,7 +58,7 @@
         "revision": "ed0ec539e1576ccfccb95ebe5669bfd7dabf99ae",
         "sha256": "4d3220ac0fc0d10effd8205a0c46ec22532b808ee1a77e123cdb74eb949d155d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03e94cf59079c32131b67a8c5e695aee9d969f8b3c4c64692011cce2c6385544"
     }
   }
